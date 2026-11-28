@@ -25,7 +25,10 @@ for f in json.load(open(sys.argv[3], encoding='utf-8')):
             k, r, c = i[1:].split('.')
             el = docx.table.Table(T[int(k) - 1], d).rows[int(r)].cells[int(c)]._tc
         ids = [fr.get(qn('w:id')) for fr in el.iter(qn('w:footnoteReference'))]
-        c = [n for n in ids if f['match'] in txt(notes[n])]
+        if f.get('exact'):
+            c = [n for n in ids if txt(notes[n]).strip() == f['match'].strip()]
+        else:
+            c = [n for n in ids if f['match'] in txt(notes[n])]
         if 'nth' in f and len(c) > f['nth']:
             c = [c[f['nth']]]
         if len(c) != 1:
