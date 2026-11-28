@@ -11,6 +11,8 @@ n = 0
 for c in cols:
     for h in json.load(open(f'{D}/ara-{c}.json'))['hadiths']:
         if q in norm(h['text']):
-            print(f"== {c} {h['hadithnumber']}\n{h['text']}\n"); n += 1
+            num = h.get('arabicnumber') or h['hadithnumber']
+            num = int(float(num)) if str(num).replace('.', '', 1).isdigit() else num
+            print(f"== {c} رقم {num} (الترقيم المعتمد في الطبعات المتداولة؛ ولمسلم ترقيم عبد الباقي)\n{h['text']}\n"); n += 1
             if n >= 8: sys.exit()
 if not n: print('NOT FOUND')
