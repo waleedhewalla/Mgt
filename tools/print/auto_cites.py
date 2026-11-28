@@ -34,16 +34,15 @@ _H = {}
 
 def hadiths(c):
     if c not in _H:
-        _H[c] = [(norm(h['text']), h) for h in json.load(open(f'{HAD}/ara-{c}.json'))['hadiths']]
+        _H[c] = [(norm(h['text']), dict(h, _c=c)) for h in json.load(open(f'{HAD}/ara-{c}.json'))['hadiths']]
     return _H[c]
 
 
+from hnum import std_number
+
+
 def hnum(h):
-    n = h.get('arabicnumber') or h['hadithnumber']
-    try:
-        return str(int(float(n)))
-    except Exception:
-        return str(n)
+    return std_number(h['_c'], h)
 
 
 def verse_note(s, a):
@@ -135,10 +134,15 @@ def main():
                 occ = seen.get(old, 0); seen[old] = occ + 1
                 if kind == 'verse':
                     note = verse_note(m.group(1), m.group(2)); found = ''
+                elif kind == 'takhrij' and re.match(r'متفق عليه\s+(?!و)[^،]', m.group(1)):
+                    continue  # «متفق عليه في …» is ordinary prose, not takhrij
                 elif kind == 'takhrij':
                     note, ok = takhrij_note(m.group(1), t[:m.start()]); found = 'numbered' if ok else 'plain'
                 else:
                     name, year = m.group(1), m.group(2)
+                    if name in ('ISO', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+                                'October', 'November', 'December'):
+                        continue
                     first = re.split(r',| &| and| et al', name)[0]
                     full = next((r for r in refs if first in r and year in r), None)
                     note = full.strip() if full else f'{name} ({year}).'
