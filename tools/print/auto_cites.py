@@ -145,7 +145,7 @@ def main():
                         continue
                     first = re.split(r',| &| and| et al', name)[0]
                     full = next((r for r in refs if first in r and year in r), None)
-                    note = full.strip() if full else f'{name} ({year}).'
+                    note = re.sub(r'^[0-9٠-٩]+\.\s*', '', full.strip()) if full else f'{name} ({year}).'
                     found = 'full' if full else 'short'
                 op = {'id': iid, 'old': old, 'new': '', 'note': note}
                 if t.count(old) > 1:
