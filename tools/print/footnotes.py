@@ -13,7 +13,7 @@ IDs are those printed by dump.py on the SAME source file. Op kinds:
 Cell IDs (T<k>.<r>.<c>) work like dump.py's. Ops that cannot be applied are listed and skipped.
 The footnote part, styles and relationships are created when missing; notes are RTL and use the body font.
 """
-import sys, json, copy, re
+import sys, os, json, copy, re
 import docx
 from docx.oxml.ns import qn
 from docx.opc.packuri import PackURI
@@ -217,12 +217,24 @@ def main():
         for o in json.load(open(f, encoding='utf-8')):
             o['_f'] = f.split('/')[-1]; ops.append(o)
     ok, bad, dels = 0, [], []
+    lastins = {}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for o in ops:
         try:
             if o.get('op') == 'delete':
                 if o['id'].startswith('T') and '.' not in o['id']:  # whole table, e.g. {"id": "T114", "op": "delete"}
                     dels.append(T[int(o['id'][1:]) - 1]); ok += 1; continue
                 dels.append(P[int(o['id'][1:])]); ok += 1; continue
+            if o.get('op') in ('insert_after', 'insert_before'):  # apply_edits.py-style new paragraph
+                from apply_edits import clone_par
+                anchor = P[int(o['id'][1:])]
+                newp = clone_par(P[int(o['like'][1:])] if o.get('like') else anchor, o['text'])
+                if o['op'] == 'insert_after':
+                    last = lastins.get(id(anchor), anchor)
+                    last.addnext(newp); lastins[id(anchor)] = newp
+                else:
+                    anchor.addprevious(newp)
+                ok += 1; continue
             p = locate(d, P, T, o['id'], o.get('old') or o.get('anchor'))
             if 'old' in o:
                 pos = replace_text(p, o['old'], o.get('new', ''), o.get('occ'))
