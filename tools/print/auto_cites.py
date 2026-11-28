@@ -75,15 +75,15 @@ def takhrij_note(inner, before):
     ar = {'bukhari': 'البخاري', 'muslim': 'مسلم', 'abudawud': 'أبو داود', 'tirmidhi': 'الترمذي', 'nasai': 'النسائي',
           'ibnmajah': 'ابن ماجه', 'malik': 'مالك في الموطأ'}
     if inner.startswith('متفق عليه'):
-        return f'متفق عليه: رواه البخاري ({hnum(found[0][1])})، ومسلم ({hnum(found[1][1])}).', True
-    lead = 'أخرجه' if inner.startswith('أخرجه') else 'رواه'
-    parts = [f'{ar[c]} ({hnum(h)})' for c, h in found]
-    tail = inner[len(lead):].strip()
-    extra = ''
-    m = re.search(r'(وقال[^.]*|وحسّنه[^.]*|وصحّحه[^.]*|بإسناد[^.]*|بنحوه[^.]*)$', tail)
-    if m:
-        extra = '، ' + m.group(1)
-    return f'{lead} ' + '، و'.join(parts) + extra + '.', True
+        rest = inner[len('متفق عليه'):].strip(' ،')
+        return f'متفق عليه: رواه البخاري ({hnum(found[0][1])})، ومسلم ({hnum(found[1][1])})' + (f'، {rest}' if rest else '') + '.', True
+    # keep every qualifier the author wrote; insert each number right after the first mention of its collection
+    out = inner
+    for c, h in found:
+        key = next(k for k, v in COLS.items() if v == c and k in out)
+        i = out.index(key) + len(key)
+        out = out[:i] + f' ({hnum(h)})' + out[i:]
+    return out.rstrip('.') + '.', True
 
 
 def ref_list(paras):
