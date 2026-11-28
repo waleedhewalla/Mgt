@@ -8,6 +8,7 @@ IDs are those printed by dump.py on the SAME source file. Op kinds:
   {"id": "P65", "anchor": "…آخر الجملة.", "note": "…"}      footnote mark right after `anchor` (occurs once, or "occ")
   {"id": "P65", "end": true, "note": "…"}                   footnote mark at the end of the paragraph
   {"id": "P66", "op": "delete"}                              delete a paragraph (e.g. a reference line moved into a note)
+  {"id": "T114", "op": "delete"}                             delete a whole table (e.g. a notes table moved into footnotes)
   {"id": "P65", "old": "…", "new": "…"}                      plain text edit (no "note")
 Cell IDs (T<k>.<r>.<c>) work like dump.py's. Ops that cannot be applied are listed and skipped.
 The footnote part, styles and relationships are created when missing; notes are RTL and use the body font.
@@ -219,6 +220,8 @@ def main():
     for o in ops:
         try:
             if o.get('op') == 'delete':
+                if o['id'].startswith('T') and '.' not in o['id']:  # whole table, e.g. {"id": "T114", "op": "delete"}
+                    dels.append(T[int(o['id'][1:]) - 1]); ok += 1; continue
                 dels.append(P[int(o['id'][1:])]); ok += 1; continue
             p = locate(d, P, T, o['id'], o.get('old') or o.get('anchor'))
             if 'old' in o:
