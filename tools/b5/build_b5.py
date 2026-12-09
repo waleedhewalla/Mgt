@@ -1,4 +1,4 @@
-"""Book Four builder: markup sources (src/*.md) -> docx in the house layout of Book Three.
+"""Book Five builder: markup sources (src/*.md) -> docx in the house layout of Book Three.
 
 Markup (one element per line; blank lines ignored):
   @title  line1 | line2 | ...            title page lines (series, book no., title, subtitle, author)
@@ -30,7 +30,7 @@ W14 = '{http://schemas.microsoft.com/office/word/2010/wordml}'
 
 REF = os.path.join(HERE, 'b3ref.docx')
 OUT = os.path.join(HERE, 'build')
-DST = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'b4_text.docx')
+DST = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'b5_text.docx')
 ORDER = [os.path.join(HERE, 'src', f) for f in (sys.argv[2].split(',') if len(sys.argv) > 2 else
          sorted(os.listdir(os.path.join(HERE, 'src'))))]
 
@@ -308,8 +308,8 @@ if entries:
 core_p = f'{OUT}/docProps/core.xml'
 if os.path.exists(core_p):
     core = open(core_p, encoding='utf-8').read()
-    core = re.sub(r'<dc:title>.*?</dc:title>', '<dc:title>موسوعة الإدارة القرآنية: الكتاب الرابع، الإدارة النبوية في السيرة</dc:title>', core)
-    core = re.sub(r'<dc:subject>.*?</dc:subject>', '<dc:subject>الكتاب الرابع في سلسلة الإدارة القرآنية</dc:subject>', core)
+    core = re.sub(r'<dc:title>.*?</dc:title>', '<dc:title>موسوعة الإدارة القرآنية: الكتاب الخامس، الإدارة الراشدة</dc:title>', core)
+    core = re.sub(r'<dc:subject>.*?</dc:subject>', '<dc:subject>الكتاب الخامس في سلسلة الإدارة القرآنية</dc:subject>', core)
     core = re.sub(r'<dc:description>.*?</dc:description>', '<dc:description></dc:description>', core)
     open(core_p, 'w', encoding='utf-8').write(core)
 

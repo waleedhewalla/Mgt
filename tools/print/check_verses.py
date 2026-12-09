@@ -16,7 +16,7 @@ from surahs import SURAHS
 
 AR = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 SUR = '|'.join(sorted((re.escape(s) for s in SURAHS), key=len, reverse=True))
-REF = re.compile(r'^[\s\)\]»"]*[\(\[]?\s*(?:سورة\s+)?(' + SUR + r')\s*[:،]?\s*(?:الآية\s*|الآيات\s*)?([0-9٠-٩]+)(?:\s*[-–—،و]\s*([0-9٠-٩]+))?')
+REF = re.compile(r'^[\s\)\]»"]*[\(\[⟦]?\s*(?:سورة\s+)?(' + SUR + r')\s*[:،]?\s*(?:الآية\s*|الآيات\s*)?([0-9٠-٩]+)(?:\s*[-–—،و]\s*([0-9٠-٩]+))?')
 
 def texts(d):
     body = d.element.body
