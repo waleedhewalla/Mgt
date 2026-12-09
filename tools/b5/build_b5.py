@@ -32,7 +32,7 @@ REF = os.path.join(HERE, 'b3ref.docx')
 OUT = os.path.join(HERE, 'build')
 DST = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'b5_text.docx')
 ORDER = [os.path.join(HERE, 'src', f) for f in (sys.argv[2].split(',') if len(sys.argv) > 2 else
-         sorted(os.listdir(os.path.join(HERE, 'src'))))]
+         sorted(f for f in os.listdir(os.path.join(HERE, 'src')) if f.endswith('.md') and not f.endswith('.sources.md')))]
 
 shutil.rmtree(OUT, ignore_errors=True)
 with zipfile.ZipFile(REF) as z:
