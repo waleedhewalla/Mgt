@@ -29,22 +29,22 @@ for f in files:
                 key = (SURAHS.index(mm.group(1)), mm.group(2).translate(AD).replace(' ', ''))
                 w_=v.strip().strip('﴿﴾').split(); verses.setdefault(key, ['﴿' + ' '.join(w_[:7]) + ('…﴾' if len(w_) > 7 else '﴾'), []])[1].append(f'ف{ch}')
             continue
-        # verses: ﴿text﴾ followed (within 40 chars) by a reference in parentheses
-        for mv in re.finditer(r'﴿([^﴾]+)﴾\s*\(([^)]{3,40})\)', ln):
-            for mm in VREF.finditer(mv.group(2)):
+        # verses: ﴿text﴾ followed by ⟦سورة X، الآية N.⟧ (or legacy parenthetical)
+        for mv in re.finditer(r'﴿([^﴾]+)﴾\s*(?:⟦([^⟧]{3,60})⟧|\(([^)]{3,40})\))', ln):
+            for mm in VREF.finditer(mv.group(2) or mv.group(3)):
                 key = (SURAHS.index(mm.group(1)), mm.group(2).translate(AD).replace(' ', ''))
                 ent = verses.setdefault(key, ['﴿' + ' '.join(mv.group(1).split()[:7]) + ('…﴾' if len(mv.group(1).split()) > 7 else '﴾'), []])
                 ent[1].append(loc)
-        # hadith: «quote» … (رواه X)
-        for mh in re.finditer(r'«([^»]{8,})»[^«]{0,80}?\((رواه[^)]{2,70})\)', ln):
+        # hadith: «quote» followed (within 80 chars) by ⟦رواه …⟧ / ⟦متفق عليه …⟧ / ⟦أخرجه …⟧
+        for mh in re.finditer(r'«([^»]{8,})»[^«⟦]{0,80}?⟦((?:رواه|متفق|أخرجه)[^⟧]{2,90})⟧', ln):
             words = mh.group(1).split()
             k = ' '.join(words[:6])
-            src = re.sub(r'،.*$', '', mh.group(2)).strip()
+            src = mh.group(2).strip().rstrip('.')
+            src = re.split(r'[؛:]|،?\s+(?:وقال|من حديث|بإسناد|بلفظ|وهذا|واللفظ|في كلامه|وتفصيله|وهو فيه|وزاد)', src)[0].strip(' ،')
             if k not in hadith:
                 hadith[k] = [' '.join(words[:9]) + ('…' if len(words) > 9 else ''), src, []]
                 order.append(k)
             hadith[k][2].append(loc)
-
 
 def uniq(xs):
     out = []
