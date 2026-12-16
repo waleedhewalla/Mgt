@@ -176,8 +176,11 @@ def apply(book, a, b, md, warn):
     def is_bold_head(e):
         rs = [r for r in e.iter(qn('w:r')) if r.find(qn('w:t')) is not None]
         return 0 < len(text_of(e).strip()) < 90 and rs and all(r.find(qn('w:rPr')) is not None and r.find(qn('w:rPr')).find(qn('w:b')) is not None for r in rs)
+    def centered(e):
+        pp = e.find(qn('w:pPr')); j = pp.find(qn('w:jc')) if pp is not None else None
+        return j is not None and j.get(qn('w:val')) == 'center'
     if tpl['h2'] is None:
-        tpl['h2'] = find_tpl(is_bold_head, pars)
+        tpl['h2'] = find_tpl(lambda e: is_bold_head(e) and not centered(e) and not re.match(r'^(الفصل|الباب)\s', text_of(e).strip()), pars)
     if tpl['h3'] is None:
         tpl['h3'] = tpl['h2']
     normals = [e for e in pars if style_name(d, e) == 'Normal' and len(text_of(e)) > 80 and e.find('.//{%s}drawing' % W) is None]
