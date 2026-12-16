@@ -199,7 +199,13 @@ def apply(book, a, b, md, warn):
         if m:
             k = int(m.group(1))
             if k not in pmap: warn.append(f'@as P{k} not in span'); continue
-            new.append(build_par(book, copy.deepcopy(pmap[k]), m.group(2), warn)); kept.add(k); continue
+            np_ = build_par(book, copy.deepcopy(pmap[k]), m.group(2), warn)
+            for r in pmap[k].iter(qn('w:r')):
+                if r.find(qn('w:fldChar')) is not None or r.find(qn('w:instrText')) is not None:
+                    np_.append(copy.deepcopy(r))
+            for b in pmap[k].iter(qn('w:bookmarkStart')):
+                np_.insert(1, copy.deepcopy(b))
+            new.append(np_); kept.add(k); continue
         m = re.match(r'^@drop\s+T(\d+)$', line)
         if m:
             placed.add(int(m.group(1))); continue
