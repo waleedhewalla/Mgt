@@ -67,3 +67,4 @@ Report briefly per unit: words before/after, any footnote intentionally dropped 
   a plain body paragraph instead. Verse lines (﴿…) copy the span's first in-body verse paragraph; check the look in the dry run.
 - Keep chapters' existing closing/bridge sections; do not duplicate bridges. Keep personal, signed passages of the author in
   his first person.
+- Use your own working folder for helper scripts and test files: …/scratchpad/work_<book>_<first unit>/ (the scratchpad is shared by parallel agents). Only your out/<start>.md files go into rw/<book>/out/.
