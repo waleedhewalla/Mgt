@@ -5,7 +5,7 @@ RW = os.environ.get('RW', '/tmp/claude-0/-home-user-Mgt/be2474ec-46f6-5fbc-9b19-
 T = os.path.dirname(os.path.abspath(__file__))
 k, out = sys.argv[1], sys.argv[2]
 sp = json.load(open(f'{RW}/spans.json'))[k]
-src = os.path.join('/home/user/Mgt/book', sp['file'])
+src = os.path.join(os.environ.get('SRC_DIR', '/home/user/Mgt/book'), sp['file'])
 args, missing = [], []
 for a, b in sp['units']:
     md = f'{RW}/{k}/out/{a:04d}.md'

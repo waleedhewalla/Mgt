@@ -129,10 +129,12 @@ def build_par(book, tpl, line, warn):
         r = etree.SubElement(p, qn('w:r'))
         rp = copy.deepcopy(rpr) if rpr is not None else etree.Element(qn('w:rPr'))
         if bold:
-            if rp.find(qn('w:b')) is None:
-                rp.insert(0, etree.Element(qn('w:b')))
-            if rp.find(qn('w:bCs')) is None:
-                rp.insert(1, etree.Element(qn('w:bCs')))
+            for tag in ('w:b', 'w:bCs'):
+                e = rp.find(qn(tag))
+                if e is None:
+                    rp.insert(0 if tag == 'w:b' else 1, etree.Element(qn(tag)))
+                else:
+                    e.attrib.pop(qn('w:val'), None)
         if len(rp):
             r.append(rp)
         t = etree.SubElement(r, qn('w:t')); t.set(XS, 'preserve'); t.text = txt
