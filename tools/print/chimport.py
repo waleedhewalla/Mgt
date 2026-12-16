@@ -210,9 +210,17 @@ def apply(book, a, b, md, warn):
             k = int(m.group(1))
             if k not in pmap: warn.append(f'@as P{k} not in span'); continue
             np_ = build_par(book, copy.deepcopy(pmap[k]), m.group(2), warn)
+            plain = re.sub(r'\[\^[^\]]*\]|\*\*', '', m.group(2)).strip().replace('"', "'")
             for r in pmap[k].iter(qn('w:r')):
                 if r.find(qn('w:fldChar')) is not None or r.find(qn('w:instrText')) is not None:
-                    np_.append(copy.deepcopy(r))
+                    rr = copy.deepcopy(r)
+                    it = rr.find(qn('w:instrText'))
+                    if it is not None and it.text and re.match(r'\s*TC\s+"', it.text):
+                        old = re.search(r'TC\s+"([^"]*)"', it.text).group(1)
+                        pre = re.match(r'^((?:الفصل|الباب|الملحق)[^:]*:\s*)', old)
+                        newt = plain if (not pre or plain.startswith(('الفصل', 'الباب', 'الملحق'))) else pre.group(1) + plain
+                        it.text = re.sub(r'TC\s+"[^"]*"', 'TC "' + newt + '"', it.text, count=1)
+                    np_.append(rr)
             for b in pmap[k].iter(qn('w:bookmarkStart')):
                 np_.insert(1, copy.deepcopy(b))
             new.append(np_); kept.add(k); continue

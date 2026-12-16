@@ -58,3 +58,12 @@ Always @keep every [IMAGE] and [SECTION-BREAK] paragraph, and the chapter-number
    — no WARN except intentional ones; «footnotes lost their reference» must be empty (or justified in your report).
 2. Every verse and hadith you wrote checked with the tools.
 Report briefly per unit: words before/after, any footnote intentionally dropped (should be none), anything uncertain.
+
+## Notes learned from wave 1
+- Books without Heading styles (e.g. Book One): `##`/`###` now fall back automatically to a bold heading template, but the
+  safest is `@as P<n>` on an existing heading of the right look. When you `@as` a heading that carries a table-of-contents
+  field (TC), the TOC entry text is updated to your new text automatically.
+- If the span's longest paragraph is a boxed/italic style, plain lines copy that style: write ordinary text with `@as P<n>` of
+  a plain body paragraph instead. Verse lines (﴿…) copy the span's first in-body verse paragraph; check the look in the dry run.
+- Keep chapters' existing closing/bridge sections; do not duplicate bridges. Keep personal, signed passages of the author in
+  his first person.
