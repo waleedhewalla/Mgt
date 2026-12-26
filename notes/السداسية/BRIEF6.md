@@ -113,3 +113,14 @@ skipped edits (fix them), footnotes left without reference (justify), and every 
 patterns in your units' text and notes. Iterate until skips = 0 and every remaining hit is intentional (e.g. «الكتاب الرابع»
 meaning the new Book 4). Report briefly: per unit, number of edits, what you changed in substance, anything uncertain.
 Work files: …/scratchpad/work6_<book>_<first unit>/ only.
+
+## F. Series design (design6.py)
+
+`tools/print/assemble6.py` ends with `tools/print/design6.py <key> <in> <out> <cover>`, which gives the six books one house style:
+A4 page; Amiri embedded in every .docx; green 1F5C3A / gold 8A6D1E palette (all colours and fills mapped);
+cover image (`tools/print/design/covers/`, made by `covers.js`), title page with the book's verse,
+copyright page with «الموسوعة في ستة كتب»; green part panels; chapter openers (label, title, ❖, verse box);
+section headings with a gold rule; boxes, tables, footnotes, TOC styles; running head and folio.
+Text is untouched except the TOC title of التأسيس («المحتويات») and the repeated series/book lines
+at the top of each chapter in Books 4–5 (the running head now carries them). Word refreshes the TOC on open.
+LibreOffice hangs on justified footnotes, so footnote alignment is left as in the source.

@@ -180,6 +180,12 @@ def main():
             add_rows(out, ROWS[b])
         if b in IMAGES:
             swap_images(out, IMAGES[b])
+        # series design: cover, title and copyright pages, house style (design6.py)
+        cover = f'{T}/design/covers/cover_{b}.jpg'
+        if not os.path.exists(cover):
+            subprocess.run(['node', f'{T}/design/covers.js', f'{T}/design/covers'], check=True)
+        r = subprocess.run(['python3', f'{T}/design6.py', b, out, out + '.d.docx', cover], capture_output=True, text=True)
+        print('   design:', r.stdout.strip(), r.stderr.strip()[-800:]); os.replace(out + '.d.docx', out)
 
 
 if __name__ == '__main__':
