@@ -173,6 +173,14 @@ def main():
         if os.path.exists(post):   # edits whose IDs refer to the assembled file itself
             r = subprocess.run(['python3', f'{T}/edits6.py', out, out + '.q.docx', post], capture_output=True, text=True)
             print('   post:', r.stdout.strip(), r.stderr.strip()[-800:]); os.replace(out + '.q.docx', out)
+        # language pass (Zilal style): edits keyed to the file as it stands here; snapshot kept for the editors
+        zdir = f'{RW}/zilal/{b}'
+        os.makedirs(f'{RW}/zilal/snap', exist_ok=True)
+        shutil.copy(out, f'{RW}/zilal/snap/{b}.docx')
+        zf = sorted(glob.glob(f'{zdir}/*.json'))
+        if zf:
+            r = subprocess.run(['python3', f'{T}/edits6.py', out, out + '.z.docx'] + zf, capture_output=True, text=True)
+            print('   zilal:', r.stdout.strip()[-300:], r.stderr.strip()[-800:]); os.replace(out + '.z.docx', out)
         harmonize(out, HARMONIZE.get(b, []) + COMMON)
         if b != 'ta':
             sync_toc_cache(src, out)
