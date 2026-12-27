@@ -7,6 +7,7 @@ All kinds of apply_edits.py, plus:
   {"id": "T30", "regex": "...", "repl": "...", "col": 0, "rows": "1-"}
         regex substitution in every cell paragraph of table 30 (optionally only column col, rows "a-b" / "a-" / "3")
   {"id": "T30.2.1", "old": "...", "new": "..."}                  substring replace in one cell (as apply_edits)
+  {"id": "T30", "op": "delete_row", "row": 5, "check": "text in the row"}   delete row 5 of table 30 (removed at the end)
   {"fn": "345", "old": "...", "new": "..."}                       substring replace (exactly once) in footnote 345's text
   {"fn": "345", "text": "..."}                                    replace the whole text of footnote 345
   {"id": "P65", "op": "rewrite", "text": "..."}                  rebuild the paragraph with new text, same formatting;
@@ -113,6 +114,11 @@ def main():
                 hits[0].text = hits[0].text.replace(e['tc_old'], e['tc_new'])
             else:
                 eid = e['id']; op = e.get('op', 'replace')
+                if eid.startswith('T') and eid.count('.') == 0 and op == 'delete_row':
+                    tr = T[int(eid[1:]) - 1].findall(qn('w:tr'))[int(e['row'])]
+                    if e.get('check', '') not in ''.join(t.text or '' for t in tr.iter(W_T)):
+                        raise ValueError('check text not in row')
+                    deleted.append(tr); ok += 1; continue
                 if eid.startswith('T') and eid.count('.') == 0:
                     tbl = T[int(eid[1:]) - 1]; n = 0
                     for ri, tr in enumerate(tbl.findall(qn('w:tr'))):

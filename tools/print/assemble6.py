@@ -19,7 +19,8 @@ NAMES = {
 RENAME = {'b8': [('الكتاب الثامن', 'الكتاب الرابع')], 'b9': [('الكتاب التاسع', 'الكتاب الخامس')],
           'ta': [('سلسلة المعرفة الحضارية', 'موسوعة الإدارة القرآنية')]}
 # images replaced by new drawings: book -> {media part name: new png}
-IMAGES = {'b3': {'fig39.png': f'{T}/fig6_path_b3_38.png', 'fig43.png': f'{T}/fig6_path_b3_42.png'}}
+IMAGES = {'b3': {'fig39.png': f'{T}/fig6_path_b3_38.png', 'fig43.png': f'{T}/fig6_path_b3_42.png'},
+          'b2': {'fig19.png': f'{T}/fig6_b2_levels15.png'}}
 
 
 HARMONIZE = {'b9': [(r'(?<!\S)عهد الخلفاء(\s*،\s*ر\d)', r'عهد الخلفاء الراشدين\1'),
