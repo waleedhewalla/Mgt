@@ -120,7 +120,7 @@ ROWS = {'b9': [('الكهف: 23–24', ['الكهف: 40–41', 'فَعَسَىٰ
                ('لقمان: 15', ['لقمان: 16', 'يَا بُنَيَّ إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ…', 'خاتمة الكتاب'])],
         # ta: chapter 21 (rw6/zilal/ta/2900_newch.json) in the part-5 map, the part-5 table, the book summary and the index
         'ta': [('٢٠ — الإدارة حالة أولى', ['٢١ — موقع الموسوعة', 'ما الذي يميّز الموسوعة بين كتب الإدارة ونظرياتها؟',
-                                          'الموازنة بخمسة اتجاهات في نقطة البدء والمنهج وقابلية الفحص، واختبار الاستغناء',
+                                          'الموازنة بخمسة اتجاهات وبأقرب خمس نظريات جارة، في نقطة البدء والمنهج وقابلية الفحص، واختبار الاستغناء',
                                           'أربع علامات تمايز تُحاسَب، وما لا تدّعيه الموسوعة']),
                ('تصميم تجربتين (ادعاءات مزروعة؛ مؤسستان متقاربتان)',
                 ['تحديد موقع الموسوعة بين كتب الإدارة ونظرياتها بعلامات معلنة', 'حكم قارئ مستقل يطبّق اختبار الاستغناء على نتائجها ونتائج غيرها']),
@@ -170,12 +170,17 @@ def sync_toc_cache(src, path):
                 if (x.text or '').strip().startswith('TC ')]
     a, d = tcs(docx.Document(src)), docx.Document(path)
     b = tcs(d)
-    if len(a) != len(b):
-        print('   TOC sync skipped: TC count', len(a), len(b)); return
+    import difflib
+    pairs = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == 'replace' and i2 - i1 == j2 - j1:
+            pairs += list(zip(a[i1:i2], b[j1:j2]))
+        elif tag != 'equal':
+            print('   TOC entries', tag, ':', ' | '.join(x[:50] for x in (a[i1:i2] + b[j1:j2])))
     P = [p for p in d.element.body.iterchildren() if p.tag == qn('w:p')]
     first = next(i for i, p in enumerate(P) if any((x.text or '').strip().startswith('TC ') for x in p.iter(qn('w:instrText'))))
     n = 0
-    for old, new in zip(a, b):
+    for old, new in pairs:
         if old == new: continue
         for p in P[:first]:
             if regex_par(p, re.escape(old.split(': ', 1)[-1] if False else old), new.replace('\\', '\\\\')):

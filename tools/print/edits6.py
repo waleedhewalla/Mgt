@@ -7,6 +7,7 @@ All kinds of apply_edits.py, plus:
   {"id": "T30", "regex": "...", "repl": "...", "col": 0, "rows": "1-"}
         regex substitution in every cell paragraph of table 30 (optionally only column col, rows "a-b" / "a-" / "3")
   {"id": "T30.2.1", "old": "...", "new": "..."}                  substring replace in one cell (as apply_edits)
+  {"id": "T30", "op": "delete_table", "check": "text in the table"}         delete table 30 (e.g. after inserting its rebuilt copy)
   {"id": "T30", "op": "delete_row", "row": 5, "check": "text in the row"}   delete row 5 of table 30 (removed at the end)
   {"fn": "345", "old": "...", "new": "..."}                       substring replace (exactly once) in footnote 345's text
   {"fn": "345", "text": "..."}                                    replace the whole text of footnote 345
@@ -16,6 +17,9 @@ All kinds of apply_edits.py, plus:
   insert_after / insert_before accept the same markup in "text".
         With "texts": [..] instead of "text", the "like" paragraph is copied whole (runs, line breaks, pPr) and its
         text nodes are refilled in order (e.g. a two-run chapter heading: label <br/> title).
+  {"id": "P65", "op": "insert_table_after", "like": "T12", "rows": [["head", ...], ["cell", ...], ...]}
+        new table after P65, cloned from table 12 (header row from its first row, body rows from its second);
+        every row must have the template's column count; cells accept the same markup as "text".
   {"tc_old": "...", "tc_new": "..."}                              replace a substring that occurs in exactly one TC/TOC
                                                                   field instruction of the body (table-of-contents entry text)
 Python regex syntax; repl may use \\1. Edits that cannot be applied are listed and skipped.
@@ -114,6 +118,11 @@ def main():
                 hits[0].text = hits[0].text.replace(e['tc_old'], e['tc_new'])
             else:
                 eid = e['id']; op = e.get('op', 'replace')
+                if eid.startswith('T') and eid.count('.') == 0 and op == 'delete_table':
+                    tb = T[int(eid[1:]) - 1]
+                    if e.get('check', '') not in ''.join(t.text or '' for t in tb.iter(W_T)):
+                        raise ValueError('check text not in table')
+                    deleted.append(tb); ok += 1; continue
                 if eid.startswith('T') and eid.count('.') == 0 and op == 'delete_row':
                     tr = T[int(eid[1:]) - 1].findall(qn('w:tr'))[int(e['row'])]
                     if e.get('check', '') not in ''.join(t.text or '' for t in tr.iter(W_T)):
@@ -174,6 +183,46 @@ def main():
                         ppr.append(copy.deepcopy(sp))
                     el.addprevious(newp); deleted.append(el)
                     P[int(eid[1:])] = newp
+                elif op in ('insert_table_after', 'insert_table_before'):
+                    src = T[int(e['like'][1:]) - 1]
+                    trs = src.findall(qn('w:tr'))
+                    rows = e['rows']
+                    newt = copy.deepcopy(src)
+                    for tr in newt.findall(qn('w:tr')): newt.remove(tr)
+                    for ri, cells in enumerate(rows):
+                        tpl = trs[0] if ri == 0 else trs[min(1, len(trs) - 1)]
+                        tr = copy.deepcopy(tpl)
+                        tcs = tr.findall(qn('w:tc'))
+                        if len(tcs) != len(cells):
+                            raise ValueError(f'row {ri} has {len(cells)} cells, template has {len(tcs)}')
+                        for tc, txt in zip(tcs, cells):
+                            ps = tc.findall(qn('w:p'))
+                            for extra in ps[1:]: tc.remove(extra)
+                            if '[^' in txt or '**' in txt:
+                                warn = []
+                                np_ = build_par(book, ps[0], txt, warn)
+                                if warn: raise ValueError('; '.join(warn))
+                            else:
+                                np_ = clone_par(ps[0], txt)
+                            ps[0].addprevious(np_); tc.remove(ps[0])
+                        newt.append(tr)
+                    if e.get('widths'):   # relative column weights -> grid and cell widths
+                        wts = e['widths']
+                        grid = newt.find(qn('w:tblGrid'))
+                        gcs = grid.findall(qn('w:gridCol')) if grid is not None else []
+                        if len(gcs) != len(wts): raise ValueError('widths length differs from column count')
+                        total = sum(int(g.get(qn('w:w'))) for g in gcs)
+                        tw = [int(total * w / sum(wts)) for w in wts]
+                        for g, w in zip(gcs, tw): g.set(qn('w:w'), str(w))
+                        for tr in newt.findall(qn('w:tr')):
+                            for tc, w in zip(tr.findall(qn('w:tc')), tw):
+                                pr = tc.find(qn('w:tcPr'))
+                                cw = pr.find(qn('w:tcW')) if pr is not None else None
+                                if cw is not None: cw.set(qn('w:w'), str(w)); cw.set(qn('w:type'), 'dxa')
+                    if op == 'insert_table_after':
+                        last = lastins.get(id(el), el); last.addnext(newt); lastins[id(el)] = newt
+                    else:
+                        el.addprevious(newt)
                 elif op in ('insert_after', 'insert_before'):
                     tmpl = P[int(e['like'][1:])] if e.get('like') else el
                     if e.get('texts'):   # copy the template whole (runs, breaks) and refill its text nodes in order
@@ -183,6 +232,10 @@ def main():
                             raise ValueError(f"template has {len(ts)} text nodes, texts has {len(e['texts'])}")
                         for t, s in zip(ts, e['texts']):
                             t.text = s; t.set(XS, 'preserve')
+                        if e.get('tc'):   # retitle the copied TC field (TOC entry) as well
+                            its = [x for x in newp.iter(qn('w:instrText')) if (x.text or '').strip().startswith('TC ')]
+                            if len(its) != 1: raise ValueError('template has no single TC field')
+                            its[0].text = re.sub(r'TC\s+"[^"]*"', lambda m: 'TC "' + e['tc'] + '"', its[0].text)
                     elif '[^' in e['text'] or '**' in e['text']:
                         warn = []
                         newp = build_par(book, tmpl, e['text'], warn)
