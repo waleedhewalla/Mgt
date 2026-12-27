@@ -50,10 +50,82 @@ def harmonize(path, rules):
     print('   labels harmonized:', n)
 
 
+def rename(path, b):
+    """Arabic names for the encyclopedia's own coded terms (names6.json); also cross-book fixes (harmony6.json).
+    Body, tables, footnotes and TC field text; reference lists and URLs are skipped."""
+    import json, re, docx
+    from docx.oxml.ns import qn
+    from lxml import etree
+    from edits6 import regex_par
+    rules, always = [], []
+    for jf in ('names6.json', 'harmony6.json'):
+        fp = os.path.join(T, jf)
+        if os.path.exists(fp):
+            for r in json.load(open(fp)):
+                bk = r.get('books', 'all')
+                if bk == 'all' or b in bk:
+                    (always if r.get('refs') else rules).append((re.compile(r['pat']), r['to']))
+    if not rules and not always:
+        return
+    d = docx.Document(path)
+    part = next(r.target_part for r in d.part.rels.values() if r.reltype.endswith('/footnotes'))
+    root = part._element if hasattr(part, '_element') else etree.fromstring(part.blob)
+    W_T, W_I = qn('w:t'), qn('w:instrText')
+    REFH = re.compile(r'^(المراجع|قائمة المراجع|المصادر والمراجع|ثبت المراجع|المراجع العربية|المراجع الأجنبية)\s*$')
+    STOP = re.compile(r'^(فهرس|الملحق|ملحق|مسرد|معجم)')
+    YEAR = re.compile(r'(?<!\d)(1[89]\d\d|20\d\d|١[٨٩][٠-٩][٠-٩]|٢٠[٠-٩][٠-٩])(?!\d)')
+    n = 0; skip = False
+    def heading(p):
+        st = p.find(qn('w:pPr') + '/' + qn('w:pStyle'))
+        return st is not None and st.get(qn('w:val')) in ('Heading1', '1', 'Heading 1')
+    for p in d.element.body.iter(qn('w:p')):
+        txt = ''.join(t.text or '' for t in p.iter(W_T))
+        tt = txt.strip()
+        if REFH.match(tt):
+            skip = True
+        elif skip and (heading(p) or STOP.match(tt)):
+            skip = False
+        for rx, rep in always:
+            n += regex_par(p, rx, rep)
+        cite = skip and bool(YEAR.search(txt))
+        live = always if (cite or 'http' in txt) else rules + always
+        if not (cite or 'http' in txt):
+            for rx, rep in rules:
+                n += regex_par(p, rx, rep)
+        for ins in p.iter(W_I):
+            if ins.text:
+                new = ins.text
+                for rx, rep in live:
+                    new = rx.sub(rep, new)
+                if new != ins.text:
+                    ins.text = new; n += 1
+    for p in root.iter(qn('w:p')):
+        txt = ''.join(t.text or '' for t in p.iter(W_T))
+        for rx, rep in always:
+            n += regex_par(p, rx, rep)
+        if 'http' in txt or re.search(r'\(\d{4}\)', txt) and re.search(r'[A-Za-z]{4,}', txt):
+            continue    # Latin citations
+        for rx, rep in rules:
+            n += regex_par(p, rx, rep)
+    if not hasattr(part, '_element'):
+        part._blob = etree.tostring(root, xml_declaration=True, encoding='UTF-8', standalone=True)
+    d.save(path)
+    print('   arabic names / harmony:', n)
+
+
 # rows added to index tables: book -> [(first cell of the row to insert after, [cell texts])]
 ROWS = {'b9': [('الكهف: 23–24', ['الكهف: 40–41', 'فَعَسَىٰ رَبِّي أَن يُؤْتِيَنِ خَيْرًا مِّن جَنَّتِكَ…', 'ف20']),
                ('القصص: 77', ['لقمان: 15', 'وَإِن جَاهَدَاكَ عَلَىٰ أَن تُشْرِكَ بِي مَا لَيْسَ لَكَ بِهِ عِلْمٌ فَلَا تُطِعْهُمَا…', 'ف4']),
-               ('لقمان: 15', ['لقمان: 16', 'يَا بُنَيَّ إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ…', 'خاتمة الكتاب'])]}
+               ('لقمان: 15', ['لقمان: 16', 'يَا بُنَيَّ إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ…', 'خاتمة الكتاب'])],
+        # ta: chapter 21 (rw6/zilal/ta/2900_newch.json) in the part-5 map, the part-5 table, the book summary and the index
+        'ta': [('٢٠ — الإدارة حالة أولى', ['٢١ — موقع الموسوعة', 'ما الذي يميّز الموسوعة بين كتب الإدارة ونظرياتها؟',
+                                          'الموازنة بخمسة اتجاهات في نقطة البدء والمنهج وقابلية الفحص، واختبار الاستغناء',
+                                          'أربع علامات تمايز تُحاسَب، وما لا تدّعيه الموسوعة']),
+               ('تصميم تجربتين (ادعاءات مزروعة؛ مؤسستان متقاربتان)',
+                ['تحديد موقع الموسوعة بين كتب الإدارة ونظرياتها بعلامات معلنة', 'حكم قارئ مستقل يطبّق اختبار الاستغناء على نتائجها ونتائج غيرها']),
+               ('الخامس (ف٢٠)', ['الخامس (ف٢١)', 'موقع الموسوعة بين كتب الإدارة ونظرياتها: أربع علامات تمايز، وما لا تدّعيه',
+                                 'تحديد موقع يُحاسَب بالفرضية الصفرية، لا نتيجة اختبار']),
+               ((1, '٢٠'), ['', '٢١', 'موقع الموسوعة: ما الذي يميّزها بين كتب الإدارة ونظرياتها؟'])]}
 
 
 def add_rows(path, rows):
@@ -63,9 +135,10 @@ def add_rows(path, rows):
     W_T = qn('w:t'); n = 0
     for anchor, cells in rows:
         hit = None
+        col, key = anchor if isinstance(anchor, tuple) else (0, anchor)   # anchor: text of cell 0, or (column, text)
         for tr in d.element.body.iter(qn('w:tr')):
             tcs = tr.findall(qn('w:tc'))
-            if tcs and ''.join(t.text or '' for t in tcs[0].iter(W_T)).strip() == anchor:
+            if len(tcs) > col and ''.join(t.text or '' for t in tcs[col].iter(W_T)).strip() == key:
                 hit = tr
         if hit is None:
             print('   ROW ANCHOR NOT FOUND', anchor); continue
@@ -74,6 +147,11 @@ def add_rows(path, rows):
             ps = tc.findall(qn('w:p'))
             for extra in ps[1:]: tc.remove(extra)
             ts = list(ps[0].iter(W_T))
+            if not ts:          # empty cell in the copied row
+                if text:
+                    r = ps[0].makeelement(qn('w:r'), {}); t = r.makeelement(W_T, {}); t.text = text
+                    r.append(t); ps[0].append(r)
+                continue
             ts[0].text = text
             for t in ts[1:]: t.text = ''
         hit.addnext(new); n += 1
@@ -181,6 +259,7 @@ def main():
         if zf:
             r = subprocess.run(['python3', f'{T}/edits6.py', out, out + '.z.docx'] + zf, capture_output=True, text=True)
             print('   zilal:', r.stdout.strip()[-300:], r.stderr.strip()[-800:]); os.replace(out + '.z.docx', out)
+        rename(out, b)
         harmonize(out, HARMONIZE.get(b, []) + COMMON)
         if b != 'ta':
             sync_toc_cache(src, out)

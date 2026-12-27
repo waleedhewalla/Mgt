@@ -13,6 +13,8 @@ All kinds of apply_edits.py, plus:
         text may hold [^123] (existing note), [^+ new note text], **bold**. Refused if the paragraph holds a field (TC):
         use old/new (+ tc_old/tc_new) for such headings.
   insert_after / insert_before accept the same markup in "text".
+        With "texts": [..] instead of "text", the "like" paragraph is copied whole (runs, line breaks, pPr) and its
+        text nodes are refilled in order (e.g. a two-run chapter heading: label <br/> title).
   {"tc_old": "...", "tc_new": "..."}                              replace a substring that occurs in exactly one TC/TOC
                                                                   field instruction of the body (table-of-contents entry text)
 Python regex syntax; repl may use \\1. Edits that cannot be applied are listed and skipped.
@@ -168,7 +170,14 @@ def main():
                     P[int(eid[1:])] = newp
                 elif op in ('insert_after', 'insert_before'):
                     tmpl = P[int(e['like'][1:])] if e.get('like') else el
-                    if '[^' in e['text'] or '**' in e['text']:
+                    if e.get('texts'):   # copy the template whole (runs, breaks) and refill its text nodes in order
+                        newp = copy.deepcopy(tmpl)
+                        ts = list(newp.iter(W_T))
+                        if len(ts) != len(e['texts']):
+                            raise ValueError(f"template has {len(ts)} text nodes, texts has {len(e['texts'])}")
+                        for t, s in zip(ts, e['texts']):
+                            t.text = s; t.set(XS, 'preserve')
+                    elif '[^' in e['text'] or '**' in e['text']:
                         warn = []
                         newp = build_par(book, tmpl, e['text'], warn)
                         if warn: raise ValueError('; '.join(warn))
