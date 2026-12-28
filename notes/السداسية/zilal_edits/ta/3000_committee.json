@@ -332,7 +332,7 @@
   "id": "P1219",
   "op": "insert_after",
   "like": "P1190",
-  "text": "١. تحقيق المناط. المناط هو الوصف الذي عُلّق به الحكم، وتحقيقه أن يُتثبَّت من وجود هذا الوصف في الواقعة المعيّنة بعد أن ثبت الحكم بدليله. ومثاله المشهور في كتب الأصول أن الشرع اشترط العدالة في الشاهد؛ فأما أن هذا الرجل بعينه عدل، فلا يقوله نص، بل يُعرف بالنظر فيه. ويعرض الشاطبي هذا الضرب في كتاب الاجتهاد من «الموافقات»، ويجعله اجتهادًا لا ينقطع ما بقي التكليف، لأن الوقائع لا تنقطع."
+  "text": "١. تحقيق المناط. المناط هو الوصف الذي عُلّق به الحكم، وتحقيقه أن يُتثبَّت من وجود هذا الوصف في الواقعة المعيّنة بعد أن ثبت الحكم بدليله. ومثاله المشهور في كتب الأصول أن الشرع اشترط العدالة في الشاهد؛ فأما أن هذا الرجل بعينه عدل، فلا يقوله نص، بل يُعرف بالنظر فيه. ويعرض الشاطبي هذا الضرب في كتاب الاجتهاد من «الموافقات»، ويجعله اجتهادًا لا ينقطع ما بقي التكليف، لأن الوقائع لا تنقطع[^+ الشاطبي، الموافقات، تحقيق مشهور بن حسن آل سلمان، دار ابن عفان، 1417هـ/1997م، كتاب الاجتهاد.]."
  },
  {
   "id": "P1219",
@@ -350,7 +350,7 @@
   "id": "P1219",
   "op": "insert_after",
   "like": "P1190",
-  "text": "٤. اعتبار المآلات. ويجعل الشاطبي، في كتاب الاجتهاد أيضًا، النظر في مآلات الأفعال مقصودًا في الشرع: فلا يحكم المجتهد على فعل بالإقدام أو الإحجام حتى ينظر فيما يؤول إليه. ومن هذا الأصل تتفرع عنده قواعد، منها سد الذرائع."
+  "text": "٤. اعتبار المآلات. ويجعل الشاطبي، في كتاب الاجتهاد أيضًا، النظر في مآلات الأفعال مقصودًا في الشرع[^+ الشاطبي، الموافقات، كتاب الاجتهاد.]: فلا يحكم المجتهد على فعل بالإقدام أو الإحجام حتى ينظر فيما يؤول إليه. ومن هذا الأصل تتفرع عنده قواعد، منها سد الذرائع."
  },
  {
   "id": "P1219",
@@ -732,9 +732,9 @@
    ],
    [
     "الثاني",
-    "المسح التشخيصي (الفصل الثاني)",
-    "McKinsey OHI وBSC وCMMI وGallup Q12 (الثاني، 2.8)",
-    "لا عتبة رقمية؛ وسائر أدواته لم تُنزَّل عليها الصيغة بعد"
+    "المسح التشخيصي (الفصل الثاني)، وأدوات الاختيار والأداء (الفصلان السادس والسابع)",
+    "McKinsey OHI وBSC وCMMI وGallup Q12 (الثاني، 2.8)؛ وفي الاختيار الحزمة القياسية في جدول «ما تقوله الأدلة»: المقابلة المنظمة وعيّنة العمل واختبار النزاهة والمراجع المنظمة؛ وفي الأداء نظرية تحديد الأهداف ونموذج متطلبات العمل وموارده (JD-R) والعدالة التنظيمية",
+    "تسقط إضافة أداة الاختيار أو الأداء إن لم تتنبأ بما لا تتنبأ به الحزمة القياسية؛ ولا عتبة رقمية"
    ],
    [
     "الثالث",
@@ -761,6 +761,12 @@
   "op": "insert_after",
   "like": "P2208",
   "text": "ويكشف الجدول ما بقي بلا توحيد: فالعتبة الرقمية مكتوبة في الكتاب الرابع وحده، وهي في غيره وصفية أو غائبة. فتُكتب لكل فحص لاحق، في أي كتاب، وحدته وعتبته ومنافسوه قبل جمع بياناته."
+ },
+ {
+  "id": "P2211",
+  "op": "insert_after",
+  "like": "P2208",
+  "text": "ويتبع موضعُ الفحص التصنيفَ الثلاثي في الفصل التاسع. ففي الحكم المنصوص تقع الفرضية على تنزيله في الواقعة وتحقيق مناطه، لا على الحكم نفسه؛ وفي المبدأ المستنبط تقع على استنباطه ودرجته المعلنة، ثم على تنزيله. أما المصلحة المرسلة الملائمة فلا يُنسب منها إلى النص شيء يُفحص، وإنما يُفحص أثرها ومآلها في الميدان، وملاءمتها لمقاصد الشرع، والقيد المربوط بها: أيُحفظ عند التطبيق أم يسقط؟ فإن لم يظهر لها أثر، سقط التدبير بوصفه مصلحة، ولم يُمسّ المقصد الذي لاءمه."
  },
  {
   "id": "P2211",
@@ -978,6 +984,87 @@
   "id": "P2211",
   "op": "insert_after",
   "like": "P2207",
+  "text": "مراتب الثبوت"
+ },
+ {
+  "id": "P2211",
+  "op": "insert_after",
+  "like": "P2208",
+  "text": "وللثبوت في الموسوعة سلالم أخرى، لا تقيس نضج مؤسسة بل ثبوت الشاهد الذي يُبنى عليه: سلّم مصادر السيرة في الكتاب الأول (4.5)، وسلّما عهد الخلفاء الراشدين والتجربة الإدارية في الحضارة الإسلامية في الملحق د من الكتاب الرابع، وسلّم الوثيقة المنشورة في الفصل الأول من الكتاب الرابع. ويختلف ما يُبنى عليه في كل منها باختلاف مادته؛ فالجدول يقابل بينها بالرتبة، ويبيّن في صفّيه الأخيرين ما يخرج من الحساب، وما يُبنى عليه الحكم:"
+ },
+ {
+  "id": "P2211",
+  "op": "insert_table_after",
+  "like": "T65",
+  "rows": [
+   [
+    "المرتبة",
+    "السيرة (الأول، 4.5)",
+    "عهد الخلفاء الراشدين (الرابع، الملحق د)",
+    "التجربة الإدارية في الحضارة الإسلامية (الرابع، الملحق د)",
+    "الوثيقة المنشورة (الرابع، ف١)"
+   ],
+   [
+    "الأولى",
+    "البخاري ومسلم وأحد السنن الأربعة بإسناد صحيح أو حسن",
+    "ما في الصحيحين والسنن والمسانيد بإسناد صحيح أو حسن",
+    "الوثيقة الإدارية المعاصرة: الوقفيات وسجلات المحاكم والمراسيم",
+    "النص المنظم: قانون الإنشاء والنظام واللائحة والقرار التنظيمي"
+   ],
+   [
+    "الثانية",
+    "السيرة لابن هشام، للتفاصيل بعد ثبوت الأصل",
+    "كتب التاريخ والطبقات والأموال: الطبري وابن سعد والبلاذري، والخراج لأبي يوسف، والأموال لأبي عبيد",
+    "كتب الإدارة والفقه في زمنها: الخراج والأحكام السلطانية ونهاية الرتبة",
+    "الحكم القضائي النهائي، وتقرير الجهة الرقابية المنشور"
+   ],
+   [
+    "الثالثة",
+    "مرجع للتحليل، لا مرتبة ثبوت: فقه السيرة للغزالي، والفقه الحركي للسيرة النبوية للغضبان",
+    "—",
+    "التواريخ المسندة القريبة: الطبري والبلاذري",
+    "التقرير السنوي والإفصاح الرسمي للمؤسسة"
+   ],
+   [
+    "الرابعة",
+    "مرجع للسياق، لا مرتبة ثبوت: الرحيق المختوم للمباركفوري، والسيرة في ضوء المصادر لمهدي رزق الله",
+    "—",
+    "الأدب والتواريخ المتأخرة والأخبار المرسلة",
+    "الدراسة المحكمة والكتاب الأكاديمي"
+   ],
+   [
+    "الخامسة",
+    "—",
+    "—",
+    "—",
+    "الصحافة والتحقيقات الصحفية"
+   ],
+   [
+    "خارج الحساب",
+    "—",
+    "ما انفرد به الواقدي أو سيف بن عمر، ولو نقله ابن سعد أو الطبري",
+    "ما جاء من طريق الواقدي وحده",
+    "—"
+   ],
+   [
+    "ما يُبنى عليه",
+    "الأولى وحدها تُثبت الواقعة؛ وما دونها للتفصيل والتحليل والسياق",
+    "الأولى والثانية في الحساب؛ وما خرج منه لا يدخل عدًّا ولا يُبنى عليه حكم",
+    "ما ثبت بمراتبه يدخل الحساب، ومرتبته معلنة معه",
+    "يُقام الحكم على أعلى ما وُجد، ولا يُبنى على الخامسة وحدها؛ ولا يدخل سجل الخلل إلا ما ثبت بحكم نهائي أو تقرير رقابي"
+   ]
+  ]
+ },
+ {
+  "id": "P2211",
+  "op": "insert_after",
+  "like": "P2208",
+  "text": "فالسلالم الأربعة لا تتعارض، وإن بدا أن الكتاب الأول يمنع ما يبني عليه الكتاب الرابع: فالأول يتكلم في وقائع السيرة، فلم يُثبت واقعة إلا بالمرتبة الأولى؛ والرابع يتكلم في عهد الخلفاء والحضارة، فأدخل الحساب ما دون الأولى بقيود معلنة، وأخرج منه ما لم يبلغها. والمرتبة في ذلك كله مرتبة ثبوت الشاهد؛ أما المبدأ المصوغ منه فاجتهادنا، ودرجته ووصفه الحكمي بحسب الفصلين التاسع والثاني عشر من هذا الكتاب."
+ },
+ {
+  "id": "P2211",
+  "op": "insert_after",
+  "like": "P2207",
   "text": "البوابة قبل الوزن"
  },
  {
@@ -1007,6 +1094,6 @@
   "id": "P2264",
   "op": "insert_after",
   "like": "P2264",
-  "text": "James H. Davis, F. David Schoorman & Lex Donaldson, \"Toward a Stewardship Theory of Management\", Academy of Management Review 22(1), 1997؛ R. Edward Freeman, Strategic Management: A Stakeholder Approach, Boston: Pitman, 1984؛ Thomas Donaldson & Lee E. Preston, \"The Stakeholder Theory of the Corporation: Concepts, Evidence, and Implications\", Academy of Management Review 20(1), 1995؛ Alasdair MacIntyre, After Virtue: A Study in Moral Theory, University of Notre Dame Press, 1981؛ Pontifical Council for Justice and Peace, Compendium of the Social Doctrine of the Church, Libreria Editrice Vaticana, 2004؛ John W. Meyer & Brian Rowan, \"Institutionalized Organizations: Formal Structure as Myth and Ceremony\", American Journal of Sociology 83(2), 1977؛ Paul J. DiMaggio & Walter W. Powell, \"The Iron Cage Revisited: Institutional Isomorphism and Collective Rationality in Organizational Fields\", American Sociological Review 48(2), 1983؛ Roger Friedland & Robert R. Alford, \"Bringing Society Back In: Symbols, Practices, and Institutional Contradictions\", in Walter W. Powell & Paul J. DiMaggio (eds.), The New Institutionalism in Organizational Analysis, University of Chicago Press, 1991؛ Patricia H. Thornton, William Ocasio & Michael Lounsbury, The Institutional Logics Perspective, Oxford University Press, 2012. (ف٢١)"
+  "text": "James H. Davis, F. David Schoorman & Lex Donaldson, \"Toward a Stewardship Theory of Management\", Academy of Management Review 22(1), 1997؛ R. Edward Freeman, Strategic Management: A Stakeholder Approach, Boston: Pitman, 1984؛ Thomas Donaldson & Lee E. Preston, \"The Stakeholder Theory of the Corporation: Concepts, Evidence, and Implications\", Academy of Management Review 20(1), 1995؛ Alasdair MacIntyre, After Virtue: A Study in Moral Theory, University of Notre Dame Press, 1981؛ Pontifical Council for Justice and Peace, Compendium of the Social Doctrine of the Church, Libreria Editrice Vaticana, 2004؛ John W. Meyer & Brian Rowan, \"Institutionalized Organizations: Formal Structure as Myth and Ceremony\", American Journal of Sociology 83(2), 1977؛ Paul J. DiMaggio & Walter W. Powell, \"The Iron Cage Revisited: Institutional Isomorphism and Collective Rationality in Organizational Fields\", American Sociological Review 48(2), 1983؛ Roger Friedland & Robert R. Alford, \"Bringing Society Back In: Symbols, Practices, and Institutional Contradictions\", in Walter W. Powell & Paul J. DiMaggio (eds.), The New Institutionalism in Organizational Analysis, University of Chicago Press, 1991؛ Patricia H. Thornton, William Ocasio & Michael Lounsbury, The Institutional Logics Perspective, Oxford University Press, 2012.؛ M. U. Chapra, Islam and the Economic Challenge, The Islamic Foundation & IIIT, 1992؛ R. K. Greenleaf, Servant Leadership: A Journey into the Nature of Legitimate Power and Greatness, Paulist Press, 1977؛ J. L. Perry & L. R. Wise, \"The Motivational Bases of Public Service\", Public Administration Review 50(3), 1990. (ف٢١)"
  }
 ]

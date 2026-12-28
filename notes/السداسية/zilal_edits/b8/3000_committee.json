@@ -514,6 +514,12 @@
     "الفصلان الخامس عشر والعشرون",
     "بعد الحساب",
     "لا يغير حكمًا: النمط لا يدخل عتبة توقع"
+   ],
+   [
+    "ضبط المرتبة بالطريق في السجل الموحد: وسم ر6.5 ور3.19 ور10.3 «في إسناده ضعف»، وشطر ر6.9، ووسم ر14.9 بمرتبة أضعف عنصريه",
+    "الفصل الرابع، «في ميزان المنهج»؛ والملحق (د)",
+    "بعد الحساب",
+    "لا يغير المبادئ الأربعة. ولو أُخرجت المبادئ الثلاثة لصار المحسوب 591، والمبادئ الموحدة 305: منها 190 في مادة، و81 في مادتين، و30 في ثلاث، و4 في الأربع، ولصارت الخمسة والثلاثون أربعة وثلاثين. وبقيت أرقام الفصل الرابع كما حُسبت"
    ]
   ]
  },
@@ -530,14 +536,14 @@
   "text": "Shamil Bank of Bahrain EC v Beximco Pharmaceuticals Ltd [2004] EWCA Civ 19, Court of Appeal of England and Wales (Civil Division)"
  },
  {
-  "id": "P1830",
-  "op": "insert_after",
+  "id": "P1831",
+  "op": "insert_before",
   "like": "P1830",
   "text": "القرضاوي، يوسف، فقه الزكاة"
  },
  {
-  "id": "P1836",
-  "op": "insert_after",
+  "id": "P1837",
+  "op": "insert_before",
   "like": "P1836",
   "text": "Bromley, P., & Powell, W. W. (2012). From smoke and mirrors to walking the talk: Decoupling in the contemporary world. Academy of Management Annals, 6(1), 483–530"
  },
