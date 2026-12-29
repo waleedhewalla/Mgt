@@ -1,0 +1,273 @@
+[
+ {
+  "fn": "208",
+  "text": "McLean, B., & Elkind, P. (2003). The Smartest Guys in the Room: The Amazing Rise and Scandalous Fall of Enron. New York: Portfolio.",
+  "note": "R4 06-2"
+ },
+ {
+  "fn": "450",
+  "text": "McLean, B., & Elkind, P. (2003). The Smartest Guys in the Room: The Amazing Rise and Scandalous Fall of Enron. New York: Portfolio.",
+  "note": "R4 06-2"
+ },
+ {
+  "id": "P2495",
+  "op": "delete",
+  "note": "R4 06-2: City A.M. no longer cited"
+ },
+ {
+  "id": "P2496",
+  "regex": "^20\\. ",
+  "repl": "19. "
+ },
+ {
+  "id": "P2497",
+  "regex": "^21\\. ",
+  "repl": "20. "
+ },
+ {
+  "id": "P2498",
+  "regex": "^22\\. ",
+  "repl": "21. "
+ },
+ {
+  "id": "P2499",
+  "regex": "^23\\. ",
+  "repl": "22. "
+ },
+ {
+  "id": "P2500",
+  "regex": "^24\\. ",
+  "repl": "23. "
+ },
+ {
+  "id": "P2501",
+  "regex": "^25\\. ",
+  "repl": "24. "
+ },
+ {
+  "id": "P2502",
+  "regex": "^26\\. ",
+  "repl": "25. "
+ },
+ {
+  "id": "P2503",
+  "regex": "^27\\. ",
+  "repl": "26. "
+ },
+ {
+  "id": "P2504",
+  "regex": "^28\\. ",
+  "repl": "27. "
+ },
+ {
+  "id": "P2505",
+  "regex": "^29\\. ",
+  "repl": "28. "
+ },
+ {
+  "id": "P2506",
+  "regex": "^30\\. ",
+  "repl": "29. "
+ },
+ {
+  "id": "P2507",
+  "regex": "^31\\. ",
+  "repl": "30. "
+ },
+ {
+  "id": "P2508",
+  "regex": "^32\\. ",
+  "repl": "31. "
+ },
+ {
+  "id": "P2509",
+  "regex": "^33\\. ",
+  "repl": "32. "
+ },
+ {
+  "id": "P2510",
+  "regex": "^34\\. ",
+  "repl": "33. "
+ },
+ {
+  "id": "P2511",
+  "regex": "^35\\. ",
+  "repl": "34. "
+ },
+ {
+  "id": "P2512",
+  "regex": "^36\\. ",
+  "repl": "35. "
+ },
+ {
+  "id": "P2513",
+  "regex": "^37\\. ",
+  "repl": "36. "
+ },
+ {
+  "id": "P2514",
+  "regex": "^38\\. ",
+  "repl": "37. "
+ },
+ {
+  "id": "P2515",
+  "regex": "^39\\. ",
+  "repl": "38. "
+ },
+ {
+  "id": "P2516",
+  "regex": "^40\\. ",
+  "repl": "39. "
+ },
+ {
+  "id": "P2517",
+  "regex": "^41\\. ",
+  "repl": "40. "
+ },
+ {
+  "id": "P2518",
+  "regex": "^42\\. ",
+  "repl": "41. "
+ },
+ {
+  "id": "P2519",
+  "regex": "^43\\. ",
+  "repl": "42. "
+ },
+ {
+  "id": "P2520",
+  "regex": "^44\\. ",
+  "repl": "43. "
+ },
+ {
+  "id": "P2521",
+  "regex": "^45\\. ",
+  "repl": "44. "
+ },
+ {
+  "id": "P2522",
+  "regex": "^46\\. ",
+  "repl": "45. "
+ },
+ {
+  "id": "P2523",
+  "regex": "^47\\. ",
+  "repl": "46. "
+ },
+ {
+  "id": "P2524",
+  "regex": "^48\\. ",
+  "repl": "47. "
+ },
+ {
+  "id": "P2525",
+  "regex": "^49\\. ",
+  "repl": "48. "
+ },
+ {
+  "id": "P2526",
+  "regex": "^50\\. ",
+  "repl": "49. "
+ },
+ {
+  "id": "P2527",
+  "regex": "^51\\. ",
+  "repl": "50. "
+ },
+ {
+  "id": "P2528",
+  "regex": "^52\\. ",
+  "repl": "51. "
+ },
+ {
+  "id": "P2529",
+  "regex": "^53\\. ",
+  "repl": "52. "
+ },
+ {
+  "id": "P2530",
+  "regex": "^54\\. ",
+  "repl": "53. "
+ },
+ {
+  "id": "P2531",
+  "regex": "^55\\. ",
+  "repl": "54. "
+ },
+ {
+  "id": "P2532",
+  "regex": "^56\\. ",
+  "repl": "55. "
+ },
+ {
+  "id": "P2533",
+  "regex": "^57\\. ",
+  "repl": "56. "
+ },
+ {
+  "id": "P2534",
+  "regex": "^58\\. ",
+  "repl": "57. "
+ },
+ {
+  "id": "P2535",
+  "regex": "^59\\. ",
+  "repl": "58. "
+ },
+ {
+  "id": "P2536",
+  "regex": "^60\\. ",
+  "repl": "59. "
+ },
+ {
+  "id": "P2537",
+  "regex": "^61\\. ",
+  "repl": "60. "
+ },
+ {
+  "id": "P2538",
+  "regex": "^62\\. ",
+  "repl": "61. "
+ },
+ {
+  "id": "P2539",
+  "regex": "^63\\. ",
+  "repl": "62. "
+ },
+ {
+  "id": "P2540",
+  "regex": "^64\\. ",
+  "repl": "63. "
+ },
+ {
+  "id": "P2541",
+  "regex": "^65\\. ",
+  "repl": "64. "
+ },
+ {
+  "id": "P2542",
+  "regex": "^66\\. ",
+  "repl": "65. "
+ },
+ {
+  "id": "P2543",
+  "regex": "^67\\. ",
+  "repl": "66. "
+ },
+ {
+  "id": "P2544",
+  "regex": "^68\\. ",
+  "repl": "67. "
+ },
+ {
+  "id": "P2545",
+  "regex": "^69\\. ",
+  "repl": "68. "
+ },
+ {
+  "id": "P2545",
+  "op": "insert_after",
+  "like": "P2545",
+  "text": "69. McLean, B., & Elkind, P. (2003). The Smartest Guys in the Room: The Amazing Rise and Scandalous Fall of Enron. New York: Portfolio."
+ }
+]
