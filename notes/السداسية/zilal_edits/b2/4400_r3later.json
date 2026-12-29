@@ -1,0 +1,38 @@
+[
+ {
+  "id": "P343",
+  "regex": "(صَادِقِينَ|الْحَكِيمُ) \\* (قَالُوا|قَالَ)",
+  "repl": "\\1 ۝ \\2"
+ },
+ {
+  "id": "P2025",
+  "old": "تَفْعَلُونَ ٭ كَبُرَ",
+  "new": "تَفْعَلُونَ ۝ كَبُرَ"
+ },
+ {
+  "id": "P2162",
+  "old": "يَرَهُ ٭ وَمَن",
+  "new": "يَرَهُ ۝ وَمَن"
+ },
+ {
+  "id": "P2270",
+  "old": "يَرَهُ ٭ وَمَن",
+  "new": "يَرَهُ ۝ وَمَن"
+ },
+ {
+  "id": "P2368",
+  "old": "خارطة التحوّل (النموذج هـ-١)",
+  "new": "مصفوفة تحديد مرحلة التحوّل (النموذج هـ-1)"
+ },
+ {
+  "id": "P2370",
+  "old": "(نموذج هـ-١)",
+  "new": "(نموذج هـ-1)"
+ },
+ {
+  "fn": "588",
+  "old": "On this day: Enron files for bankruptcy. City A.M. https://www.cityam.com/on-this-day-enron-files-for-bankruptcy/",
+  "new": "McLean, B., & Elkind, P. (2003). The Smartest Guys in the Room: The Amazing Rise and Scandalous Fall of Enron. New York: Portfolio.",
+  "note": "R3-98 fn588"
+ }
+]
