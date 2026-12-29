@@ -279,6 +279,9 @@ def main():
             subprocess.run(['node', f'{T}/design/covers.js', f'{T}/design/covers'], check=True)
         r = subprocess.run(['python3', f'{T}/design6.py', b, out, out + '.d.docx', cover], capture_output=True, text=True)
         print('   design:', r.stdout.strip(), r.stderr.strip()[-800:]); os.replace(out + '.d.docx', out)
+        # footnotes in reading order, so LibreOffice prints each note under its own marker
+        r = subprocess.run(['python3', f'{T}/fnorder.py', out], capture_output=True, text=True)
+        print('  ', r.stdout.strip(), r.stderr.strip()[-800:])
 
 
 if __name__ == '__main__':
