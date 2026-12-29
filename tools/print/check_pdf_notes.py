@@ -41,7 +41,7 @@ def main(dx, pdf):
     def hit(s, k):
         if str(k + 1) not in re.findall(r'(?<![\d(:/.\-])(\d{1,4})(?![\d:/\-])', s):
             return False
-        latin = re.match(r'[\s.،؛]*[A-Za-z]', want[k]) or re.match(r'[.\s،؛]*[A-Za-z]', s)
+        latin = re.match(r'[\s.،؛]*[A-Za-zİ]', want[k]) or re.match(r'[.\s،؛]*[A-Za-zİ]', s)
         if not latin and not re.match(r'%d(\D|$)' % (k + 1), s):
             return False  # an Arabic note line starts with its number
         exp, full_e, full_b = norm(want[k])[:8], norm(want[k]), norm(s)
