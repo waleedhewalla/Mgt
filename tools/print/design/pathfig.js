@@ -29,7 +29,7 @@ function card(i, [n, title, desc]) {
   const dark = i >= 3;
   const border = i === 0 ? 'border:3px solid #5BAA6A;' : '';
   return `<div class="c" style="background:${FILL[i]};color:${dark ? '#fff' : '#1d3a24'};${border}">
-    <span class="n">${n}</span><div class="t">${title.join('<br>')}</div><div class="d">${desc}</div></div>`;
+    <span class="n">${String(n).replace(/[0-9]/g, d => "٠١٢٣٤٥٦٧٨٩"[d])}</span><div class="t">${title.join('<br>')}</div><div class="d">${desc}</div></div>`;
 }
 
 function html(rows) {

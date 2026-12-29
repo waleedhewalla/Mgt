@@ -1,4 +1,4 @@
-"""Redraw the figures of Books 2 and 3 whose labels still carried Latin codes (QIMP, QCMP, QSR, QSRM, QMF-9/10,
+"""Draw the figures of Books 2 and 3 with Eastern Arabic digits; 21 of them also had labels that still carried Latin codes (QIMP, QCMP, QSR, QSRM, QMF-9/10,
 PIE, QWR, IEI, QIE-11, QGAM, T1-T3 ...).  The specs are the original ones from tools/b2/edits and tools/b3/edits,
 with each code replaced by its Arabic name from notes/السداسية/NAMES.md, the names the text itself now uses.
 Output: tools/print/fig6_<book>_<media>.png, swapped into the books by IMAGES in assemble6.py.
@@ -90,8 +90,20 @@ def out_path(book, media):
     return os.path.join(OUT, f'fig6_{book}_{media}.png')
 
 
+def all_specs():
+    """Every figure of Books 2 and 3: the 21 redrawn specs above, plus the rest from figspecs.json (original specs,
+    matched to the books' images).  b2 fig19 (no digits) and b3 fig39/fig43 (pathfig.js) are drawn elsewhere."""
+    import json
+    figs = {b: {m: (s['kind'], s['title'], s['items']) for m, s in d.items()}
+            for b, d in json.load(open(os.path.join(HERE, 'figspecs.json'), encoding='utf-8')).items()}
+    for b, d in SPECS.items():
+        figs.setdefault(b, {}).update(d)
+    return figs
+
+
 if __name__ == '__main__':
-    for book, figs in SPECS.items():
-        for media, (kind, title, items) in figs.items():
+    diagrams.HINDI = True          # all digits in the figures as Eastern Arabic digits, as decided for the print edition
+    for book, figs in all_specs().items():
+        for media, (kind, title, items) in sorted(figs.items()):
             diagrams.render({'kind': kind, 'title': title, 'items': items}, out_path(book, media))
             print(out_path(book, media))

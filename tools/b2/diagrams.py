@@ -19,6 +19,14 @@ INK, INK2 = '#1F2A24', '#4A5A50'
 RAMP = ['#E3F1E6', '#C2E1C8', '#94C9A0', '#5FAA72', '#2E7D42', '#1A5C2A']     # light -> dark
 GOLD = '#8B6914'
 SURF = '#FFFFFF'
+HINDI = False      # True: every digit drawn as an Eastern Arabic digit (١٢٣), % as ٪
+
+
+def dg(x):
+    x = str(x)
+    if not HINDI:
+        return x
+    return x.translate(str.maketrans('0123456789%', '٠١٢٣٤٥٦٧٨٩٪'))
 
 
 def wrap(s, n=14):
@@ -107,7 +115,7 @@ def flow(title, items, path):
             _arrow(ax, (x1, y1 - h / 2), (x2, y2 + h / 2))
     for i, (x, y) in enumerate(pos):
         _box(ax, x, y, w, h, fill_for(i, n), items[i][0], items[i][1])
-        ax.text(x + w / 2 - 0.1, y + h / 2 - 0.12, str(i + 1), ha='right', va='top', fontsize=11, color=ink_on(fill_for(i, n)))
+        ax.text(x + w / 2 - 0.1, y + h / 2 - 0.12, dg(i + 1), ha='right', va='top', fontsize=11, color=ink_on(fill_for(i, n)))
     ax.set_xlim(min(p[0] for p in pos) - w / 2 - 0.2, max(p[0] for p in pos) + w / 2 + 0.2)
     ax.set_ylim(min(p[1] for p in pos) - h / 2 - 0.2, h / 2 + 0.2)
     _finish(fig, ax, title, path)
@@ -215,7 +223,7 @@ def matrix(title, items, path):
 def bars(title, items, path):
     """items: [[label, value], ...] — only numbers stated in the text."""
     labs = [str(a) for a, _ in items]
-    vals = [float(str(b).replace('٫', '.').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).rstrip('%')) for _, b in items]
+    vals = [float(str(b).replace('٫', '.').translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')).rstrip('%٪')) for _, b in items]
     fig, ax = plt.subplots(figsize=(8, 0.75 * len(items) + 1.4))
     y = range(len(items))
     ax.barh(list(y), vals, color=RAMP[4], height=0.55, edgecolor=SURF, linewidth=2)
@@ -225,11 +233,14 @@ def bars(title, items, path):
     ax.yaxis.tick_right()
     ax.invert_xaxis()
     for i, v in enumerate(vals):
-        ax.text(v, i, f' {v:g} ', va='center', ha='right', fontsize=11, color=INK2)
+        ax.text(v, i, f' {dg(format(v, "g"))} ', va='center', ha='right', fontsize=11, color=INK2)
     for s in ('top', 'left', 'bottom'):
         ax.spines[s].set_visible(False)
     ax.spines['right'].set_color('#BBBBBB')
     ax.tick_params(axis='x', colors=INK2)
+    if HINDI:
+        from matplotlib.ticker import FuncFormatter
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda t, _: dg(format(t, 'g'))))
     ax.grid(axis='x', color='#E5E5E5', lw=0.8)
     ax.set_axisbelow(True)
     fig.suptitle(title, fontsize=16, color=INK, fontweight='bold')
@@ -246,7 +257,7 @@ CIRC.update({chr(0x2776 + i): str(i + 1) for i in range(10)})
 
 def clean(x):
     if isinstance(x, str):
-        x = ''.join(CIRC.get(ch, ch) for ch in x)
+        x = dg(''.join(CIRC.get(ch, ch) for ch in x))
         x = re.sub('[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\U0001F000-\U0001FFFF\u25A0-\u25FF]', '', x)
         return re.sub(r'\s{2,}', ' ', x).strip()
     if isinstance(x, (list, tuple)):

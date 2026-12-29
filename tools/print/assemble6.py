@@ -21,11 +21,11 @@ RENAME = {'b8': [('الكتاب الثامن', 'الكتاب الرابع')], 'b
 # images replaced by new drawings: book -> {media part name: new png}
 IMAGES = {'b3': {'fig39.png': f'{T}/fig6_path_b3_38.png', 'fig43.png': f'{T}/fig6_path_b3_42.png'},
           'b2': {'fig19.png': f'{T}/fig6_b2_levels15.png'}}
-# figures whose labels carried Latin codes, redrawn with the Arabic names (tools/print/design/codefigs.py)
-for _b, _figs in {'b2': ['02', '04', '30', '36', '37', '44', '45', '48'],
-                  'b3': ['05', '13', '25', '26', '27', '28', '29', '30', '32', '35', '36', '38', '41']}.items():
-    for _n in _figs:
-        IMAGES[_b][f'fig{_n}.png'] = f'{T}/fig6_{_b}_fig{_n}.png'
+# Books 2 and 3: every figure redrawn with Eastern Arabic digits and Arabic names (tools/print/design/codefigs.py)
+import glob as _glob
+for _p in sorted(_glob.glob(f'{T}/fig6_b[23]_fig*.png')):
+    _b, _m = os.path.basename(_p)[5:-4].split('_')
+    IMAGES[_b][_m + '.png'] = _p
 
 
 HARMONIZE = {'b9': [(r'(?<!\S)عهد الخلفاء(\s*،\s*ر\d)', r'عهد الخلفاء الراشدين\1'),
